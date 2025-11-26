@@ -8,7 +8,7 @@ if defined _OLD_CODEPAGE (
     "%SystemRoot%\System32\chcp.com" 65001 > nul
 )
 
-set VIRTUAL_ENV=C:\Users\chikk_3\Desktop\infosys_springboard\Automating-Bank-Check-Extraction-from-Scanned-PDFs_Decmber_2024\Bank_cheque_extraction-main\venv
+set VIRTUAL_ENV=C:\Projects\Bank_cheque_extraction-main\venv
 
 if not defined PROMPT set PROMPT=$P$G
 

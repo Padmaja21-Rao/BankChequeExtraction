@@ -1,11 +1,11 @@
 import psycopg2
-# from psycopg2 import sql
 import os
 import logging
-
 from urllib.parse import urlparse
+from dotenv import load_dotenv  # <-- load .env support
 
-
+# Load environment variables from .env file
+load_dotenv()
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)
@@ -14,39 +14,30 @@ logging.basicConfig(level=logging.INFO)
 def get_db_connection():
     try:
         DATABASE_URL = os.getenv("DATABASE_URL")
+
+        if not DATABASE_URL:
+            raise ValueError("DATABASE_URL is not set in the environment.")
+
         parsed_url = urlparse(DATABASE_URL)
 
         db_host = parsed_url.hostname
-        db_port = parsed_url.port if parsed_url.port else 5432  # Default to 5432 if not specified
+        db_port = parsed_url.port or 5432
         db_user = parsed_url.username
         db_password = parsed_url.password
-        db_name = parsed_url.path[1:]  
-        # Strip the leading '/' from the path
-        
+        db_name = parsed_url.path.lstrip("/")
+
         return psycopg2.connect(
-        host=db_host,
-        port=db_port,
-        user=db_user,
-        password=db_password,
-        dbname=db_name
+            host=db_host,
+            port=db_port,
+            user=db_user,
+            password=db_password,
+            dbname=db_name
         )
-
-
-        # return psycopg2.connect(
-        #     dbname=os.getenv('DB_NAME'),
-        #     user=os.getenv('DB_USER'),
-        #     password=os.getenv('DB_PASSWORD'),
-        #     host=os.getenv('DB_HOST'),
-        #     port=os.getenv('DB_PORT')
-        # )
     except Exception as error:
         logging.error(f"Error connecting to the database: {error}")
         raise
 
 
-
-
-# Insert cheque details into the database
 def insert_cheque_details(details):
     try:
         connection = get_db_connection()
@@ -84,7 +75,7 @@ def insert_cheque_details(details):
         logging.error(f"Error inserting cheque details: {error}")
         raise
 
-# Fetch cheque details from the database
+
 def fetch_cheque_details():
     try:
         connection = get_db_connection()
@@ -106,4 +97,3 @@ def fetch_cheque_details():
     except Exception as error:
         logging.error(f"Error fetching cheque details: {error}")
         return []
-

@@ -41,9 +41,9 @@ print("Database URL:", database_url)
 import psycopg2
 
 conn = psycopg2.connect(
-    dbname="cheque_db2",
-    user="chikky_rao",
-    password="75321",
+    dbname="cheque_db3",
+    user="chikky_rao1",
+    password="12357",
     host="localhost",
     port="5432"   
 )
